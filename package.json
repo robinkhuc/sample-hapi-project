@@ -1,0 +1,25 @@
+{
+  "name": "sample-hapi-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sample hapi project that grows phase by phase (see docs/).",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@hapi/hapi": "^21.4.14"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
