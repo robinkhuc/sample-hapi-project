@@ -75,7 +75,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 ---
 
 ### Phase 1: Project setup and first server
-**Status:** Implemented (type check, build, `/health` 200 and unknown path 404 verified under `node` and `tsx`; Ctrl+C graceful stop not yet checked by hand; reviewer not run)
+**Status:** Done (merged into `main`)
 
 - **Learn:** what hapi is (configuration-centric, plugin-based, no middleware chain); `Hapi.server()` options (`port`, `host`, `routes`); `server.start()` / `server.stop()`; graceful shutdown on `SIGINT`/`SIGTERM`; why `createServer()` is split from `start()` (testing with `server.inject`).
 - **Build:**
@@ -89,7 +89,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Getting started, Server API.
 
 ### Phase 2: Routing
-**Status:** Draft
+**Status:** Implemented (type check and build pass; 28 in-process `server.inject` checks pass: CRUD, 400/404/204, query, optional and wildcard params; reviewer not run)
 
 - **Learn:** `server.route()`; method + path; path params (`{id}`, optional `{id?}`, wildcard `{p*}`); the `request` object (`params`, `query`, `payload`, `headers`, `info`); the response toolkit `h` (`h.response()`, `.code()`, `.header()`, `.type()`); route options (`tags`, `description`, `notes`); route-conflict rules and path specificity.
 - **Build:** in-memory CRUD for `/projects` and `/projects/{id}/tasks` (array store, no DB yet), organised under `src/routes/`.
