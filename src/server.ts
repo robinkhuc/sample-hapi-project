@@ -1,4 +1,6 @@
 import Hapi from '@hapi/hapi';
+import { registerRoutes } from './routes/index.js';
+import { createMemoryStore } from './services/memory-store.js';
 
 /**
  * Builds the hapi server and registers its routes, but does NOT start listening.
@@ -12,11 +14,8 @@ export async function createServer(): Promise<Hapi.Server> {
     host: process.env.HOST ?? 'localhost',
   });
 
-  server.route({
-    method: 'GET',
-    path: '/health',
-    handler: () => ({ status: 'ok' }),
-  });
+  // One store per server instance keeps tests isolated from each other.
+  registerRoutes(server, createMemoryStore());
 
   // Initialises plugins/caches so `inject()` works even before `start()`.
   await server.initialize();
