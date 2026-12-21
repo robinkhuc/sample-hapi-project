@@ -28,7 +28,7 @@ The sample domain is a small **Task Tracker API**: users own projects, projects 
 | Project `CLAUDE.md` | Created in Phase 1, including the git policy below |
 | Git account | The git user already configured for this repo (`user.name` / `user.email`); never changed by the agent |
 | Branches | One branch per phase: `phase-NN-<slug>` (for example `phase-01-setup`), merged into `main` when the phase is Done |
-| Commit format | Conventional Commits: `type(scope): summary`, for example `feat(auth): add JWT strategy`; one commit per phase step, in English |
+| Commit format | `PHASE-<n>: type(scope): summary` (Conventional Commits after the phase prefix), for example `PHASE-6: feat(auth): add JWT strategy`; one commit per phase step, in English |
 | Commit / push | The agent commits after the reviewer sets the phase to Done; push only when the dev asks; the dev merges into `main` on GitHub |
 
 ## 3. Open questions (answer before the phase that needs them)
@@ -75,7 +75,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 ---
 
 ### Phase 1: Project setup and first server
-**Status:** Draft
+**Status:** Implemented (type check, build, `/health` 200 and unknown path 404 verified under `node` and `tsx`; Ctrl+C graceful stop not yet checked by hand; reviewer not run)
 
 - **Learn:** what hapi is (configuration-centric, plugin-based, no middleware chain); `Hapi.server()` options (`port`, `host`, `routes`); `server.start()` / `server.stop()`; graceful shutdown on `SIGINT`/`SIGTERM`; why `createServer()` is split from `start()` (testing with `server.inject`).
 - **Build:**
