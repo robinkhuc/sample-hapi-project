@@ -1,5 +1,6 @@
-import type { Server } from '@hapi/hapi';
+import type { Plugin, Server } from '@hapi/hapi';
 import type { MemoryStore, TaskInput } from '../services/memory-store.js';
+import './store.js'; // loads the `server.store` type augmentation
 
 type ProjectParams = { Params: { projectId: string } };
 type TaskParams = { Params: { projectId: string; taskId: string } };
@@ -8,7 +9,7 @@ type TaskParams = { Params: { projectId: string; taskId: string } };
  * Registers nested routes `/projects/{projectId}/tasks`.
  * Every handler first checks that the parent project exists.
  */
-export function registerTaskRoutes(server: Server, store: MemoryStore): void {
+function registerTaskRoutes(server: Server, store: MemoryStore): void {
   server.route<ProjectParams>({
     method: 'GET',
     path: '/projects/{projectId}/tasks',
@@ -36,7 +37,7 @@ export function registerTaskRoutes(server: Server, store: MemoryStore): void {
       return h
         .response(task)
         .code(201)
-        .header('location', `/projects/${projectId}/tasks/${task.id}`);
+        .header('location', `${request.path}/${task.id}`);
     },
   });
 
@@ -72,3 +73,13 @@ export function registerTaskRoutes(server: Server, store: MemoryStore): void {
         : h.response({ error: 'Task not found' }).code(404),
   });
 }
+
+/** Plugin wrapper for the task routes; needs the store plugin. */
+export const tasksPlugin: Plugin<undefined> = {
+  name: 'tasks',
+  version: '1.0.0',
+  dependencies: ['app-store'],
+  register(server) {
+    registerTaskRoutes(server, server.store);
+  },
+};

@@ -1,21 +1,45 @@
 import Hapi from '@hapi/hapi';
-import { registerRoutes } from './routes/index.js';
-import { createMemoryStore } from './services/memory-store.js';
+import { loadConfig, type AppConfig } from './config/index.js';
+import { examplesPlugin } from './plugins/examples.js';
+import { healthPlugin } from './plugins/health.js';
+import { projectsPlugin } from './plugins/projects.js';
+import { storePlugin } from './plugins/store.js';
+import { tasksPlugin } from './plugins/tasks.js';
+
+// server.app is typed so `server.app.config` is available everywhere.
+declare module '@hapi/hapi' {
+  interface ServerApplicationState {
+    config: AppConfig;
+  }
+}
+
+/** URL prefix for the business API; `/health` stays unprefixed on purpose. */
+export const API_PREFIX = '/api';
 
 /**
- * Builds the hapi server and registers its routes, but does NOT start listening.
+ * Builds the hapi server and registers its plugins, but does NOT start listening.
  *
  * Keeping creation apart from `start()` lets tests call `server.inject()`
  * without opening a network port (used from Phase 12).
+ *
+ * @param config Settings to use; defaults to the values from the environment.
  */
-export async function createServer(): Promise<Hapi.Server> {
-  const server = Hapi.server({
-    port: Number(process.env.PORT ?? 3000),
-    host: process.env.HOST ?? 'localhost',
-  });
+export async function createServer(config: AppConfig = loadConfig()): Promise<Hapi.Server> {
+  const server = Hapi.server({ port: config.port, host: config.host });
+  server.app.config = config;
 
-  // One store per server instance keeps tests isolated from each other.
-  registerRoutes(server, createMemoryStore());
+  // Order matters only for dependencies: `app-store` must be registered before
+  // (or together with) the plugins that list it in `dependencies`.
+  await server.register(storePlugin);
+  await server.register(healthPlugin);
+
+  // `routes.prefix` is added in front of every route the plugin registers.
+  await server.register(projectsPlugin, { routes: { prefix: API_PREFIX } });
+  await server.register(tasksPlugin, { routes: { prefix: API_PREFIX } });
+  await server.register(
+    { plugin: examplesPlugin, options: { greeting: 'Hello' } },
+    { routes: { prefix: API_PREFIX } },
+  );
 
   // Initialises plugins/caches so `inject()` works even before `start()`.
   await server.initialize();

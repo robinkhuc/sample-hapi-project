@@ -89,7 +89,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Getting started, Server API.
 
 ### Phase 2: Routing
-**Status:** Implemented (type check and build pass; 28 in-process `server.inject` checks pass: CRUD, 400/404/204, query, optional and wildcard params; reviewer not run)
+**Status:** Done (merged into `main`)
 
 - **Learn:** `server.route()`; method + path; path params (`{id}`, optional `{id?}`, wildcard `{p*}`); the `request` object (`params`, `query`, `payload`, `headers`, `info`); the response toolkit `h` (`h.response()`, `.code()`, `.header()`, `.type()`); route options (`tags`, `description`, `notes`); route-conflict rules and path specificity.
 - **Build:** in-memory CRUD for `/projects` and `/projects/{id}/tasks` (array store, no DB yet), organised under `src/routes/`.
@@ -97,7 +97,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Routing tutorial, Route API.
 
 ### Phase 3: Plugins and server structure
-**Status:** Draft
+**Status:** Implemented (type check and build pass; adapted route checks, plugin/dependency/prefix/decorate checks and config/`.env` loader checks pass in-process; reviewer not run). Note: business routes now live under `/api`.
 
 - **Learn:** the plugin model (`{ name, version, register }`); `server.register()`; plugin options; `server.decorate()` (request/toolkit/server); `server.app` vs `request.app`; `server.bind()`; route prefix via `routes: { prefix }`; plugin dependencies; why hapi prefers plugins over global middleware.
 - **Build:** move the health route and the projects/tasks routes into plugins; add a `config` module that loads and validates environment variables (the validation itself is finished in Phase 4).
