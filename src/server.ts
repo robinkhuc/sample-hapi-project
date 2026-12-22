@@ -5,6 +5,7 @@ import { healthPlugin } from './plugins/health.js';
 import { projectsPlugin } from './plugins/projects.js';
 import { storePlugin } from './plugins/store.js';
 import { tasksPlugin } from './plugins/tasks.js';
+import { validationFailAction } from './validation/fail-action.js';
 
 // server.app is typed so `server.app.config` is available everywhere.
 declare module '@hapi/hapi' {
@@ -25,7 +26,19 @@ export const API_PREFIX = '/api';
  * @param config Settings to use; defaults to the values from the environment.
  */
 export async function createServer(config: AppConfig = loadConfig()): Promise<Hapi.Server> {
-  const server = Hapi.server({ port: config.port, host: config.host });
+  const server = Hapi.server({
+    port: config.port,
+    host: config.host,
+    // Defaults for every route: report all validation errors at once, and use
+    // our own failAction for the error response.
+    routes: {
+      validate: {
+        failAction: validationFailAction,
+        options: { abortEarly: false },
+      },
+    },
+    debug: config.nodeEnv === 'development' ? { request: ['implementation', 'validation', 'error'] } : false,
+  });
   server.app.config = config;
 
   // Order matters only for dependencies: `app-store` must be registered before

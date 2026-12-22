@@ -1,4 +1,6 @@
 import type { Plugin } from '@hapi/hapi';
+import Joi from 'joi';
+import { clientHeaders, publicUser, tagsQuery } from '../validation/examples.js';
 
 /** Options passed by the caller: `server.register({ plugin, options })`. */
 export interface ExamplesOptions {
@@ -57,6 +59,60 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
           })
           .type('application/json')
           .header('x-example', 'echo'),
+    });
+
+    // server.validator(): lets this plugin write rules as plain objects
+    // (`{ n: Joi.number() }`) that hapi compiles with Joi.
+    server.validator(Joi);
+
+    // failAction 'log': an invalid request is logged but still reaches the handler,
+    // with the original (unconverted) value.
+    server.route<{ Query: { n?: number | string } }>({
+      method: 'GET',
+      path: '/examples/lenient',
+      options: {
+        tags: ['examples'],
+        description: 'Validation that only logs failures',
+        validate: { query: { n: Joi.number() }, failAction: 'log' },
+      },
+      handler: (request) => ({ n: request.query.n ?? null, type: typeof request.query.n }),
+    });
+
+    // Custom Joi type: ?tags=a,b,c arrives in the handler as an array.
+    server.route<{ Query: { tags: string[] } }>({
+      method: 'GET',
+      path: '/examples/tags',
+      options: {
+        tags: ['examples'],
+        description: 'Custom Joi type',
+        validate: { query: tagsQuery },
+      },
+      handler: (request) => ({ tags: request.query.tags }),
+    });
+
+    // Header validation (header names are always lower-case).
+    server.route({
+      method: 'GET',
+      path: '/examples/client',
+      options: {
+        tags: ['examples'],
+        description: 'Header validation',
+        validate: { headers: clientHeaders },
+      },
+      handler: (request) => ({ clientVersion: request.headers['x-client-version'] }),
+    });
+
+    // Response validation with `modify`: the schema output replaces the response,
+    // so private fields never leave the server.
+    server.route({
+      method: 'GET',
+      path: '/examples/user',
+      options: {
+        tags: ['examples'],
+        description: 'Response schema strips private fields',
+        response: { schema: publicUser, modify: true, options: { stripUnknown: true } },
+      },
+      handler: () => ({ id: 1, name: 'Sample user', passwordHash: 'not-a-real-hash' }),
     });
 
     // server.app is shared state for the whole server; here it holds the app config.

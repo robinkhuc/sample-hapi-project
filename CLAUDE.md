@@ -24,7 +24,8 @@ They are loaded from `.env` at startup (`src/config/`); see `.env.example`.
 ## Code layout
 - `src/server.ts`: `createServer(config)` registers plugins; `start()` listens.
 - `src/plugins/`: one hapi plugin per feature (`health`, `app-store`, `projects`, `tasks`, `examples`).
-- `src/config/`: typed settings from environment variables.
+- `src/config/`: typed settings from environment variables (validated with Joi).
+- `src/validation/`: Joi schemas and the validation `failAction`.
 - `src/services/`: data and business logic. Business routes live under the `/api` prefix; `/health` does not.
 
 ## Docs

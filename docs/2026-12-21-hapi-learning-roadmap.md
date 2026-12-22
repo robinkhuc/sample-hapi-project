@@ -97,7 +97,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Routing tutorial, Route API.
 
 ### Phase 3: Plugins and server structure
-**Status:** Implemented (type check and build pass; adapted route checks, plugin/dependency/prefix/decorate checks and config/`.env` loader checks pass in-process; reviewer not run). Note: business routes now live under `/api`.
+**Status:** Done (merged into `main`). Note: business routes live under `/api`.
 
 - **Learn:** the plugin model (`{ name, version, register }`); `server.register()`; plugin options; `server.decorate()` (request/toolkit/server); `server.app` vs `request.app`; `server.bind()`; route prefix via `routes: { prefix }`; plugin dependencies; why hapi prefers plugins over global middleware.
 - **Build:** move the health route and the projects/tasks routes into plugins; add a `config` module that loads and validates environment variables (the validation itself is finished in Phase 4).
@@ -105,7 +105,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Plugins tutorial, Plugin API.
 
 ### Phase 4: Validation with Joi
-**Status:** Draft
+**Status:** Implemented (type check and build pass; 40 in-process route and config checks pass; reviewer not run)
 
 - **Learn:** `@hapi/joi`'s successor `joi`; `server.validator(Joi)`; `options.validate` for `params`, `query`, `payload`, `headers`; `failAction` (default, `log`, custom function); response validation (`options.response.schema`, `status`, `modify`, `sample`); custom Joi types, defaults and conversion; env var validation with the same schemas.
 - **Build:** schemas under `src/validation/`; validate every route from Phase 2; response schemas strip private fields; env schema for `config`.
