@@ -1,5 +1,6 @@
-import type { Server } from '@hapi/hapi';
+import type { Plugin, Server } from '@hapi/hapi';
 import type { MemoryStore, ProjectInput } from '../services/memory-store.js';
+import './store.js'; // loads the `server.store` type augmentation
 
 type IdParams = { Params: { id: string } };
 
@@ -9,7 +10,7 @@ type IdParams = { Params: { id: string } };
  * Payload checks here are deliberately minimal; Phase 4 replaces them with Joi
  * validation and Phase 5 with proper Boom errors.
  */
-export function registerProjectRoutes(server: Server, store: MemoryStore): void {
+function registerProjectRoutes(server: Server, store: MemoryStore): void {
   // Query string: GET /projects?search=abc  ->  request.query.search
   server.route<{ Query: { search?: string } }>({
     method: 'GET',
@@ -39,7 +40,8 @@ export function registerProjectRoutes(server: Server, store: MemoryStore): void 
       return h
         .response(project)
         .code(201)
-        .header('location', `/projects/${project.id}`);
+        // request.path already includes the plugin prefix (for example `/api/projects`).
+        .header('location', `${request.path}/${project.id}`);
     },
   });
 
@@ -81,3 +83,16 @@ export function registerProjectRoutes(server: Server, store: MemoryStore): void 
         : h.response({ error: 'Project not found' }).code(404),
   });
 }
+
+/**
+ * Plugin wrapper: routes are registered under whatever prefix the caller passes to
+ * `server.register(plugin, { routes: { prefix } })`.
+ */
+export const projectsPlugin: Plugin<undefined> = {
+  name: 'projects',
+  version: '1.0.0',
+  dependencies: ['app-store'],
+  register(server) {
+    registerProjectRoutes(server, server.store);
+  },
+};

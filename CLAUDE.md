@@ -18,7 +18,14 @@ The roadmap is in `docs/2026-12-21-hapi-learning-roadmap.md`. Work one phase at 
 | Run the build | `pnpm start` |
 | Tests / coverage | Not set up yet (Vitest arrives in Phase 12) |
 
-Environment variables (Phase 1): `PORT` (default 3000), `HOST` (default `localhost`).
+Environment variables: `NODE_ENV` (default `development`), `PORT` (default 3000), `HOST` (default `localhost`).
+They are loaded from `.env` at startup (`src/config/`); see `.env.example`.
+
+## Code layout
+- `src/server.ts`: `createServer(config)` registers plugins; `start()` listens.
+- `src/plugins/`: one hapi plugin per feature (`health`, `app-store`, `projects`, `tasks`, `examples`).
+- `src/config/`: typed settings from environment variables.
+- `src/services/`: data and business logic. Business routes live under the `/api` prefix; `/health` does not.
 
 ## Docs
 - Plan and phase notes: `docs/` (English). Phase notes: `docs/notes/phase-NN-<slug>.md`.
