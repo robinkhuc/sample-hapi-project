@@ -1,3 +1,5 @@
+import Joi from 'joi';
+
 /** Runtime environments the app knows about. */
 export type NodeEnv = 'development' | 'production' | 'test';
 
@@ -22,19 +24,23 @@ export function loadDotEnv(path = '.env'): void {
 }
 
 /**
+ * Schema for the environment variables we read. `.empty('')` treats an empty
+ * value as unset, so the default applies. Other variables are ignored.
+ */
+const envSchema = Joi.object({
+  NODE_ENV: Joi.string().valid('development', 'production', 'test').empty('').default('development'),
+  HOST: Joi.string().hostname().empty('').default('localhost'),
+  PORT: Joi.number().port().empty('').default(3000),
+}).unknown(true);
+
+/**
  * Builds the typed config from environment variables.
- * Checks are minimal and hand-written for now; Phase 4 replaces them with a Joi schema.
+ * Throws at startup, listing every invalid variable.
  */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const nodeEnv = (env.NODE_ENV ?? 'development') as NodeEnv;
-  if (!['development', 'production', 'test'].includes(nodeEnv)) {
-    throw new Error(`Invalid NODE_ENV: ${nodeEnv}`);
+  const { value, error } = envSchema.validate(env, { abortEarly: false });
+  if (error) {
+    throw new Error(`Invalid environment: ${error.message}`);
   }
-
-  const port = Number(env.PORT ?? 3000);
-  if (!Number.isInteger(port) || port < 0 || port > 65535) {
-    throw new Error(`Invalid PORT: ${env.PORT}`);
-  }
-
-  return { nodeEnv, host: env.HOST ?? 'localhost', port };
+  return { nodeEnv: value.NODE_ENV, host: value.HOST, port: value.PORT };
 }

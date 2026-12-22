@@ -15,7 +15,8 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "@hapi/hapi": "^21.4.14"
+    "@hapi/hapi": "^21.4.14",
+    "joi": "^18.3.2"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
