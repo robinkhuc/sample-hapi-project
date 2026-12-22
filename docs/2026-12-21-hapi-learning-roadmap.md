@@ -105,7 +105,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Plugins tutorial, Plugin API.
 
 ### Phase 4: Validation with Joi
-**Status:** Implemented (type check and build pass; 40 in-process route and config checks pass; reviewer not run)
+**Status:** Done (merged into `main`)
 
 - **Learn:** `@hapi/joi`'s successor `joi`; `server.validator(Joi)`; `options.validate` for `params`, `query`, `payload`, `headers`; `failAction` (default, `log`, custom function); response validation (`options.response.schema`, `status`, `modify`, `sample`); custom Joi types, defaults and conversion; env var validation with the same schemas.
 - **Build:** schemas under `src/validation/`; validate every route from Phase 2; response schemas strip private fields; env schema for `config`.
@@ -113,7 +113,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Validation tutorial, Route options → validate.
 
 ### Phase 5: Errors, lifecycle and request extensions
-**Status:** Draft
+**Status:** Implemented (type check and build pass; in-process checks of the error shape, request id, pre methods and lifecycle order pass; 401/403 are demo routes until Phase 6; reviewer not run)
 
 - **Learn:** the request lifecycle in order (`onRequest` → route lookup → `onPreAuth` → authentication → payload parsing → `onCredentials` → authorization → `onPostAuth` → validation → `onPreHandler` → handler → `onPostHandler` → `onPreResponse`); `server.ext()` (global and per-route); `route.options.pre` methods; `@hapi/boom` errors; shaping error responses in `onPreResponse`; `request.log` and `server.log`.
 - **Build:** a unified error format via an `onPreResponse` extension; a `request-id` extension; domain errors mapped to Boom errors in `src/lib/`.

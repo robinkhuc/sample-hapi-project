@@ -1,5 +1,6 @@
 import type { Plugin, Server } from '@hapi/hapi';
-import type { MemoryStore, TaskInput } from '../services/memory-store.js';
+import { loadProject, loadTask } from '../lib/pre.js';
+import type { MemoryStore, Task, TaskInput } from '../services/memory-store.js';
 import {
   createTaskPayload,
   listTasksQuery,
@@ -16,7 +17,7 @@ type TaskParams = { Params: { projectId: string; taskId: string } };
 
 /**
  * Registers nested routes `/projects/{projectId}/tasks`.
- * Joi checks the input shape; handlers check that the resources exist.
+ * Joi checks the input shape; `pre` methods check that the resources exist.
  */
 function registerTaskRoutes(server: Server, store: MemoryStore): void {
   server.route<ProjectParams & { Query: { done?: boolean } }>({
@@ -27,14 +28,11 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       description: 'List tasks of a project',
       validate: { params: taskListParams, query: listTasksQuery },
       response: { schema: taskListResponse },
+      pre: [loadProject('projectId')],
     },
-    handler: (request, h) => {
-      const { projectId } = request.params;
-      if (!store.getProject(projectId)) {
-        return h.response({ error: 'Project not found' }).code(404);
-      }
+    handler: (request) => {
       const { done } = request.query;
-      const tasks = store.listTasks(projectId);
+      const tasks = store.listTasks(request.params.projectId);
       return done === undefined ? tasks : tasks.filter((task) => task.done === done);
     },
   });
@@ -47,13 +45,10 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       description: 'Create a task in a project',
       validate: { params: taskListParams, payload: createTaskPayload },
       response: { status: { 201: taskResponse } },
+      pre: [loadProject('projectId')],
     },
     handler: (request, h) => {
-      const { projectId } = request.params;
-      if (!store.getProject(projectId)) {
-        return h.response({ error: 'Project not found' }).code(404);
-      }
-      const task = store.createTask(projectId, request.payload);
+      const task = store.createTask(request.params.projectId, request.payload);
       return h
         .response(task)
         .code(201)
@@ -69,11 +64,9 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       description: 'Get one task',
       validate: { params: taskParams },
       response: { schema: taskResponse },
+      pre: [loadTask()],
     },
-    handler: (request, h) => {
-      const { projectId, taskId } = request.params;
-      return store.getTask(projectId, taskId) ?? h.response({ error: 'Task not found' }).code(404);
-    },
+    handler: (request) => request.pre.task as Task,
   });
 
   // PATCH = partial update: only the fields sent are changed.
@@ -85,11 +78,11 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       description: 'Update a task partially',
       validate: { params: taskParams, payload: updateTaskPayload },
       response: { schema: taskResponse },
+      pre: [loadTask()],
     },
-    handler: (request, h) => {
+    handler: (request) => {
       const { projectId, taskId } = request.params;
-      const task = store.updateTask(projectId, taskId, request.payload);
-      return task ?? h.response({ error: 'Task not found' }).code(404);
+      return store.updateTask(projectId, taskId, request.payload) as Task;
     },
   });
 
@@ -100,11 +93,12 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       tags: ['tasks'],
       description: 'Delete a task',
       validate: { params: taskParams },
+      pre: [loadTask()],
     },
-    handler: (request, h) =>
-      store.deleteTask(request.params.projectId, request.params.taskId)
-        ? h.response().code(204)
-        : h.response({ error: 'Task not found' }).code(404),
+    handler: (request, h) => {
+      store.deleteTask(request.params.projectId, request.params.taskId);
+      return h.response().code(204);
+    },
   });
 }
 

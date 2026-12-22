@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { ConflictError } from '../lib/errors.js';
 
 /** A project owns many tasks. */
 export interface Project {
@@ -53,6 +54,15 @@ export function createMemoryStore(): MemoryStore {
   const projects = new Map<string, Project>();
   const tasks = new Map<string, Task>();
 
+  /** Project names are unique, ignoring case. */
+  const assertNameIsFree = (name: string, exceptId?: string): void => {
+    const needle = name.toLowerCase();
+    const taken = [...projects.values()].some(
+      (p) => p.id !== exceptId && p.name.toLowerCase() === needle,
+    );
+    if (taken) throw new ConflictError('A project with this name already exists');
+  };
+
   return {
     listProjects(search) {
       const all = [...projects.values()];
@@ -64,6 +74,7 @@ export function createMemoryStore(): MemoryStore {
     getProject: (id) => projects.get(id),
 
     createProject(input) {
+      assertNameIsFree(input.name);
       const project: Project = {
         id: randomUUID(),
         name: input.name,
@@ -77,6 +88,7 @@ export function createMemoryStore(): MemoryStore {
     updateProject(id, input) {
       const existing = projects.get(id);
       if (!existing) return undefined;
+      assertNameIsFree(input.name, id);
       const updated: Project = {
         ...existing,
         name: input.name,

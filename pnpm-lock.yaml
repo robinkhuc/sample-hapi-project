@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@hapi/boom':
+        specifier: ^10.0.1
+        version: 10.0.1
       '@hapi/hapi':
         specifier: ^21.4.14
         version: 21.4.14

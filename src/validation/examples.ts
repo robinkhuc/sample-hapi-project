@@ -30,6 +30,11 @@ export const clientHeaders = Joi.object({
     .required(),
 }).unknown(true);
 
+/** Status codes the `/examples/errors/{code}` demo can produce. */
+export const errorParams = Joi.object({
+  code: Joi.number().valid(400, 401, 403, 404, 409, 500).required(),
+});
+
 /** Public view of a user: anything not listed here is stripped from the response. */
 export const publicUser = Joi.object({
   id: Joi.number().required(),
