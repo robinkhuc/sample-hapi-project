@@ -1,6 +1,23 @@
-import type { Plugin } from '@hapi/hapi';
+import Boom from '@hapi/boom';
+import type { Plugin, Request, ResponseToolkit } from '@hapi/hapi';
 import Joi from 'joi';
-import { clientHeaders, publicUser, tagsQuery } from '../validation/examples.js';
+import { ConflictError, NotFoundError } from '../lib/errors.js';
+import { clientHeaders, errorParams, publicUser, tagsQuery } from '../validation/examples.js';
+
+declare module '@hapi/hapi' {
+  interface RequestApplicationState {
+    /** Lifecycle steps visited, filled by the `/examples/lifecycle` demo. */
+    trace?: string[];
+  }
+}
+
+/** An extension that records that its lifecycle point was reached. */
+const mark = (step: string) => ({
+  method: (request: Request, h: ResponseToolkit) => {
+    (request.app.trace ??= []).push(step);
+    return h.continue;
+  },
+});
 
 /** Options passed by the caller: `server.register({ plugin, options })`. */
 export interface ExamplesOptions {
@@ -113,6 +130,58 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
         response: { schema: publicUser, modify: true, options: { stripUnknown: true } },
       },
       handler: () => ({ id: 1, name: 'Sample user', passwordHash: 'not-a-real-hash' }),
+    });
+
+    // One route per kind of failure, to see that they all share one JSON shape.
+    server.route<{ Params: { code: number } }>({
+      method: 'GET',
+      path: '/examples/errors/{code}',
+      options: {
+        tags: ['examples'],
+        description: 'Throws an error with the requested status',
+        validate: { params: errorParams },
+      },
+      handler: (request) => {
+        switch (request.params.code) {
+          case 401:
+            // The second argument adds a `WWW-Authenticate` header.
+            throw Boom.unauthorized('Missing token', 'Bearer');
+          case 403:
+            throw Boom.forbidden('You may not do this');
+          case 404:
+            throw new NotFoundError('Thing not found');
+          case 409:
+            throw new ConflictError('Thing already exists');
+          case 500:
+            // Not a Boom or domain error: the message is hidden from the client.
+            throw new Error('secret internal detail');
+          default:
+            throw Boom.badRequest('Bad input');
+        }
+      },
+    });
+
+    // Per-route extensions and a `pre` method, showing the order they run in.
+    // `onRequest` cannot be set per route, because no route is matched yet.
+    server.route({
+      method: 'GET',
+      path: '/examples/lifecycle',
+      options: {
+        tags: ['examples'],
+        description: 'Order of the request lifecycle',
+        ext: {
+          onPreAuth: mark('onPreAuth'),
+          onPostAuth: mark('onPostAuth'),
+          onPreHandler: mark('onPreHandler'),
+          onPostHandler: mark('onPostHandler'),
+        },
+        pre: [mark('pre')],
+      },
+      handler: (request) => {
+        (request.app.trace ??= []).push('handler');
+        // The same array is serialised later, so it also lists `onPostHandler`.
+        return { trace: request.app.trace };
+      },
     });
 
     // server.app is shared state for the whole server; here it holds the app config.

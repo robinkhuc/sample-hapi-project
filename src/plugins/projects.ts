@@ -1,5 +1,6 @@
 import type { Plugin, Server } from '@hapi/hapi';
-import type { MemoryStore, ProjectInput } from '../services/memory-store.js';
+import { loadProject } from '../lib/pre.js';
+import type { MemoryStore, Project, ProjectInput } from '../services/memory-store.js';
 import {
   listProjectsQuery,
   projectListResponse,
@@ -15,8 +16,8 @@ type IdParams = { Params: { id: string } };
  * Registers CRUD routes for `/projects`.
  *
  * Input is validated (and converted) by hapi before a handler runs, so handlers
- * can trust `params`, `query` and `payload`. The "not found" answers are still
- * ad-hoc; Phase 5 replaces them with Boom errors.
+ * can trust `params`, `query` and `payload`. A missing project is rejected by the
+ * `loadProject` pre method.
  */
 function registerProjectRoutes(server: Server, store: MemoryStore): void {
   // Query string: GET /projects?search=abc&limit=10
@@ -68,11 +69,9 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
       description: 'Get one project',
       validate: { params: projectParams },
       response: { schema: projectResponse },
+      pre: [loadProject('id')],
     },
-    handler: (request, h) => {
-      const project = store.getProject(request.params.id);
-      return project ?? h.response({ error: 'Project not found' }).code(404);
-    },
+    handler: (request) => request.pre.project as Project,
   });
 
   server.route<IdParams & { Payload: ProjectInput }>({
@@ -83,11 +82,10 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
       description: 'Replace a project',
       validate: { params: projectParams, payload: projectPayload },
       response: { schema: projectResponse },
+      pre: [loadProject('id')],
     },
-    handler: (request, h) => {
-      const project = store.updateProject(request.params.id, request.payload);
-      return project ?? h.response({ error: 'Project not found' }).code(404);
-    },
+    // The pre method guarantees the project exists, so the update cannot miss.
+    handler: (request) => store.updateProject(request.params.id, request.payload) as Project,
   });
 
   server.route<IdParams>({
@@ -97,11 +95,12 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
       tags: ['projects'],
       description: 'Delete a project and its tasks',
       validate: { params: projectParams },
+      pre: [loadProject('id')],
     },
-    handler: (request, h) =>
-      store.deleteProject(request.params.id)
-        ? h.response().code(204)
-        : h.response({ error: 'Project not found' }).code(404),
+    handler: (request, h) => {
+      store.deleteProject(request.params.id);
+      return h.response().code(204);
+    },
   });
 }
 

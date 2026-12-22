@@ -1,8 +1,10 @@
 import Hapi from '@hapi/hapi';
 import { loadConfig, type AppConfig } from './config/index.js';
+import { errorsPlugin } from './plugins/errors.js';
 import { examplesPlugin } from './plugins/examples.js';
 import { healthPlugin } from './plugins/health.js';
 import { projectsPlugin } from './plugins/projects.js';
+import { requestIdPlugin } from './plugins/request-id.js';
 import { storePlugin } from './plugins/store.js';
 import { tasksPlugin } from './plugins/tasks.js';
 import { validationFailAction } from './validation/fail-action.js';
@@ -43,6 +45,8 @@ export async function createServer(config: AppConfig = loadConfig()): Promise<Ha
 
   // Order matters only for dependencies: `app-store` must be registered before
   // (or together with) the plugins that list it in `dependencies`.
+  // Cross-cutting extensions first; they apply to every route on the server.
+  await server.register([requestIdPlugin, errorsPlugin]);
   await server.register(storePlugin);
   await server.register(healthPlugin);
 
