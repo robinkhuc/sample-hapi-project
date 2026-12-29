@@ -45,7 +45,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
     server.route<{ Params: { name?: string }; Bind: ExamplesContext }>({
       method: 'GET',
       path: '/examples/hello/{name?}',
-      options: { tags: ['examples'], description: 'Optional path parameter and bound context' },
+      options: { auth: false, tags: ['examples'], description: 'Optional path parameter and bound context' },
       handler(request) {
         return { message: `${this.greeting} ${request.params.name ?? 'stranger'}` };
       },
@@ -55,7 +55,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
     server.route<{ Params: { path: string } }>({
       method: 'GET',
       path: '/examples/files/{path*}',
-      options: { tags: ['examples'], description: 'Wildcard path parameter' },
+      options: { auth: false, tags: ['examples'], description: 'Wildcard path parameter' },
       handler: (request) => ({ path: request.params.path }),
     });
 
@@ -63,7 +63,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
     server.route({
       method: 'POST',
       path: '/examples/echo',
-      options: { tags: ['examples'], description: 'Echo parts of the request' },
+      options: { auth: false, tags: ['examples'], description: 'Echo parts of the request' },
       handler: (request, h) =>
         h
           .response({
@@ -88,6 +88,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
       method: 'GET',
       path: '/examples/lenient',
       options: {
+        auth: false,
         tags: ['examples'],
         description: 'Validation that only logs failures',
         validate: { query: { n: Joi.number() }, failAction: 'log' },
@@ -100,6 +101,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
       method: 'GET',
       path: '/examples/tags',
       options: {
+        auth: false,
         tags: ['examples'],
         description: 'Custom Joi type',
         validate: { query: tagsQuery },
@@ -112,6 +114,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
       method: 'GET',
       path: '/examples/client',
       options: {
+        auth: false,
         tags: ['examples'],
         description: 'Header validation',
         validate: { headers: clientHeaders },
@@ -125,6 +128,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
       method: 'GET',
       path: '/examples/user',
       options: {
+        auth: false,
         tags: ['examples'],
         description: 'Response schema strips private fields',
         response: { schema: publicUser, modify: true, options: { stripUnknown: true } },
@@ -137,6 +141,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
       method: 'GET',
       path: '/examples/errors/{code}',
       options: {
+        auth: false,
         tags: ['examples'],
         description: 'Throws an error with the requested status',
         validate: { params: errorParams },
@@ -167,6 +172,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
       method: 'GET',
       path: '/examples/lifecycle',
       options: {
+        auth: false,
         tags: ['examples'],
         description: 'Order of the request lifecycle',
         ext: {
@@ -188,7 +194,7 @@ export const examplesPlugin: Plugin<ExamplesOptions> = {
     server.route({
       method: 'GET',
       path: '/examples/config',
-      options: { tags: ['examples'], description: 'Shows server.app (non-secret config)' },
+      options: { auth: false, tags: ['examples'], description: 'Shows server.app (non-secret config)' },
       handler: (request) => ({
         nodeEnv: request.server.app.config.nodeEnv,
         host: request.server.app.config.host,

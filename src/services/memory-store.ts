@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { ConflictError } from '../lib/errors.js';
 
-/** A project owns many tasks. */
+/** A project belongs to one user and owns many tasks. */
 export interface Project {
   id: string;
+  ownerId: string;
   name: string;
   description: string;
   createdAt: string;
@@ -34,9 +35,9 @@ export interface TaskInput {
  * routes only depend on this small interface, not on how data is kept.
  */
 export interface MemoryStore {
-  listProjects(search?: string): Project[];
+  listProjects(ownerId: string, search?: string): Project[];
   getProject(id: string): Project | undefined;
-  createProject(input: ProjectInput): Project;
+  createProject(ownerId: string, input: ProjectInput): Project;
   updateProject(id: string, input: ProjectInput): Project | undefined;
   deleteProject(id: string): boolean;
 
@@ -54,18 +55,18 @@ export function createMemoryStore(): MemoryStore {
   const projects = new Map<string, Project>();
   const tasks = new Map<string, Task>();
 
-  /** Project names are unique, ignoring case. */
-  const assertNameIsFree = (name: string, exceptId?: string): void => {
+  /** Project names are unique per owner, ignoring case. */
+  const assertNameIsFree = (ownerId: string, name: string, exceptId?: string): void => {
     const needle = name.toLowerCase();
     const taken = [...projects.values()].some(
-      (p) => p.id !== exceptId && p.name.toLowerCase() === needle,
+      (p) => p.ownerId === ownerId && p.id !== exceptId && p.name.toLowerCase() === needle,
     );
     if (taken) throw new ConflictError('A project with this name already exists');
   };
 
   return {
-    listProjects(search) {
-      const all = [...projects.values()];
+    listProjects(ownerId, search) {
+      const all = [...projects.values()].filter((p) => p.ownerId === ownerId);
       if (!search) return all;
       const needle = search.toLowerCase();
       return all.filter((p) => p.name.toLowerCase().includes(needle));
@@ -73,10 +74,11 @@ export function createMemoryStore(): MemoryStore {
 
     getProject: (id) => projects.get(id),
 
-    createProject(input) {
-      assertNameIsFree(input.name);
+    createProject(ownerId, input) {
+      assertNameIsFree(ownerId, input.name);
       const project: Project = {
         id: randomUUID(),
+        ownerId,
         name: input.name,
         description: input.description ?? '',
         createdAt: new Date().toISOString(),
@@ -88,7 +90,7 @@ export function createMemoryStore(): MemoryStore {
     updateProject(id, input) {
       const existing = projects.get(id);
       if (!existing) return undefined;
-      assertNameIsFree(input.name, id);
+      assertNameIsFree(existing.ownerId, input.name, id);
       const updated: Project = {
         ...existing,
         name: input.name,

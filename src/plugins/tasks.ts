@@ -64,7 +64,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       description: 'Get one task',
       validate: { params: taskParams },
       response: { schema: taskResponse },
-      pre: [loadTask()],
+      pre: [loadProject('projectId'), loadTask()],
     },
     handler: (request) => request.pre.task as Task,
   });
@@ -78,7 +78,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       description: 'Update a task partially',
       validate: { params: taskParams, payload: updateTaskPayload },
       response: { schema: taskResponse },
-      pre: [loadTask()],
+      pre: [loadProject('projectId'), loadTask()],
     },
     handler: (request) => {
       const { projectId, taskId } = request.params;
@@ -93,7 +93,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
       tags: ['tasks'],
       description: 'Delete a task',
       validate: { params: taskParams },
-      pre: [loadTask()],
+      pre: [loadProject('projectId'), loadTask()],
     },
     handler: (request, h) => {
       store.deleteTask(request.params.projectId, request.params.taskId);
@@ -106,7 +106,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
 export const tasksPlugin: Plugin<undefined> = {
   name: 'tasks',
   version: '1.0.0',
-  dependencies: ['app-store'],
+  dependencies: ['app-store', 'auth'],
   register(server) {
     registerTaskRoutes(server, server.store);
   },

@@ -9,6 +9,7 @@ export const healthPlugin: Plugin<undefined> = {
       method: 'GET',
       path: '/health',
       options: {
+        auth: false,
         tags: ['system'],
         description: 'Liveness check',
       },
