@@ -21,6 +21,7 @@ export const projectPayload = Joi.object({
 /** What a project looks like in a response. */
 export const projectResponse = Joi.object({
   id,
+  ownerId: id,
   name: Joi.string().required(),
   description: Joi.string().allow('').required(),
   createdAt: timestamp,

@@ -1,8 +1,12 @@
 import Hapi from '@hapi/hapi';
 import { loadConfig, type AppConfig } from './config/index.js';
+import { adminPlugin } from './plugins/admin.js';
+import { authRoutesPlugin } from './plugins/auth-routes.js';
+import { authPlugin } from './plugins/auth.js';
 import { errorsPlugin } from './plugins/errors.js';
 import { examplesPlugin } from './plugins/examples.js';
 import { healthPlugin } from './plugins/health.js';
+import { oauthPlugin } from './plugins/oauth.js';
 import { projectsPlugin } from './plugins/projects.js';
 import { requestIdPlugin } from './plugins/request-id.js';
 import { storePlugin } from './plugins/store.js';
@@ -48,7 +52,12 @@ export async function createServer(config: AppConfig = loadConfig()): Promise<Ha
   // Cross-cutting extensions first; they apply to every route on the server.
   await server.register([requestIdPlugin, errorsPlugin]);
   await server.register(storePlugin);
+  // Auth comes before the routes, so its strategies exist when they are added.
+  await server.register(authPlugin);
   await server.register(healthPlugin);
+  if (config.auth.google) await server.register(oauthPlugin);
+  await server.register(authRoutesPlugin, { routes: { prefix: API_PREFIX } });
+  await server.register(adminPlugin, { routes: { prefix: API_PREFIX } });
 
   // `routes.prefix` is added in front of every route the plugin registers.
   await server.register(projectsPlugin, { routes: { prefix: API_PREFIX } });

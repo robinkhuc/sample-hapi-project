@@ -113,7 +113,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Validation tutorial, Route options → validate.
 
 ### Phase 5: Errors, lifecycle and request extensions
-**Status:** Implemented (type check and build pass; in-process checks of the error shape, request id, pre methods and lifecycle order pass; 401/403 are demo routes until Phase 6; reviewer not run)
+**Status:** Done (merged into `main`)
 
 - **Learn:** the request lifecycle in order (`onRequest` → route lookup → `onPreAuth` → authentication → payload parsing → `onCredentials` → authorization → `onPostAuth` → validation → `onPreHandler` → handler → `onPostHandler` → `onPreResponse`); `server.ext()` (global and per-route); `route.options.pre` methods; `@hapi/boom` errors; shaping error responses in `onPreResponse`; `request.log` and `server.log`.
 - **Build:** a unified error format via an `onPreResponse` extension; a `request-id` extension; domain errors mapped to Boom errors in `src/lib/`.
@@ -121,10 +121,10 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Lifecycle, Server extensions, Boom.
 
 ### Phase 6: Authentication and authorization
-**Status:** Draft
+**Status:** Implemented (type check and build pass; in-process auth checks pass; the real Google round trip is not yet tried; reviewer not run)
 
-- **Learn:** schemes vs strategies (`server.auth.scheme`, `server.auth.strategy`, `server.auth.default`); `@hapi/basic`; `@hapi/jwt` (issue and verify tokens, expiry, refresh idea); `@hapi/cookie` sessions; route-level `auth` options (`mode`, `strategy`, `scope`); `request.auth.credentials`; scopes for role-based authorization; password hashing (bcrypt/argon2, to be chosen).
-- **Build:** `/auth/register`, `/auth/login`, `/auth/me`; JWT as the default strategy; basic auth on an admin-only route; `scope: ['admin']` example; ownership check (a user sees only their own projects).
+- **Learn:** schemes vs strategies (`server.auth.scheme`, `server.auth.strategy`, `server.auth.default`); `@hapi/basic`; `@hapi/jwt` (issue and verify tokens, expiry, refresh idea); `@hapi/cookie` sessions; route-level `auth` options (`mode`, `strategy`, `scope`); `request.auth.credentials`; scopes for role-based authorization; password hashing with Node's built-in `scrypt`.
+- **Build:** `/auth/register`, `/auth/login`, `/auth/me`; JWT as the default strategy; basic auth on an admin-only route (admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD`); `scope: ['admin']` example; ownership check (a user sees only their own projects).
 - **Check:** no token → 401; wrong role → 403; expired token → 401.
 - **Docs:** Authentication tutorial, `@hapi/jwt`, `@hapi/basic`, `@hapi/cookie`.
 - **OAuth (in scope):** `@hapi/bell` strategy for one provider (Google, see section 3 item 2), combined with `@hapi/cookie` for the session; learn the redirect flow, `isSecure` for local development, state handling, and how an OAuth identity is linked to a local `User` (the link table is added in Phase 8).

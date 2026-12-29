@@ -185,16 +185,31 @@ importers:
 
   .:
     dependencies:
+      '@hapi/basic':
+        specifier: ^7.0.2
+        version: 7.0.2
+      '@hapi/bell':
+        specifier: ^13.2.1
+        version: 13.2.1
       '@hapi/boom':
         specifier: ^10.0.1
         version: 10.0.1
+      '@hapi/cookie':
+        specifier: ^12.0.1
+        version: 12.0.1
       '@hapi/hapi':
         specifier: ^21.4.14
         version: 21.4.14
+      '@hapi/jwt':
+        specifier: ^3.2.5
+        version: 3.2.5
       joi:
         specifier: ^18.3.2
         version: 18.3.2
     devDependencies:
+      '@types/hapi__cookie':
+        specifier: ^12.0.5
+        version: 12.0.5
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -376,6 +391,13 @@ packages:
   '@hapi/b64@6.0.2':
     resolution: {integrity: sha512-lH4iev6r94FXL3EeAu65Oj7XyRzYu/dkjdtK+dMXY2jlQVdSEpv95kZBgbolck1ZP5UBPZLVnRzW1TO/hwMVww==}
 
+  '@hapi/basic@7.0.2':
+    resolution: {integrity: sha512-kdpsmCEHVDlIYStRbszSyy/9+dq5KkfWLX5AjuHGPwtzuuZopZnhkVvMZV45hQ8hA8V/weCoMs0nzXJ7JCA2ow==}
+
+  '@hapi/bell@13.2.1':
+    resolution: {integrity: sha512-oEMoQkcpLz4uLu3LROMha6u+2ySdR8hR0dqX+7SKwpfrXOJT1VTUlKrwGZ15hh3wdZM1TfcQ+M+p+giNfqWAmw==}
+    engines: {node: '>=14.0.0'}
+
   '@hapi/boom@10.0.1':
     resolution: {integrity: sha512-ERcCZaEjdH3OgSJlyjVk8pHIFeus91CjKP3v+MpgBNp5IvGzP2l/bRiD78nqYcKPaZdbKkK5vDBVPd2ohHBlsA==}
 
@@ -391,11 +413,17 @@ packages:
   '@hapi/catbox-memory@6.0.2':
     resolution: {integrity: sha512-H1l4ugoFW/ZRkqeFrIo8p1rWN0PA4MDTfu4JmcoNDvnY975o29mqoZblqFTotxNHlEkMPpIiIBJTV+Mbi+aF0g==}
 
+  '@hapi/catbox-object@3.0.1':
+    resolution: {integrity: sha512-3w6E2DXtjWbmLYi4WcFUOor5jgrXN4PWhDrMrXKP/cEsFSfVSRJ0FhY2PXrhrUHwcllfKezYafWU3tQ5+8RO1w==}
+
   '@hapi/catbox@12.1.1':
     resolution: {integrity: sha512-hDqYB1J+R0HtZg4iPH3LEnldoaBsar6bYp0EonBmNQ9t5CO+1CqgCul2ZtFveW1ReA5SQuze9GPSU7/aecERhw==}
 
   '@hapi/content@6.0.4':
     resolution: {integrity: sha512-fQVQYBxch188bJ+be6MNfHpvy/ItnVVb5CsBdRWZ1m9V3ONinwsEUnaDP5qCevH2oLEUfrdZOVv7SKahR7vzJw==}
+
+  '@hapi/cookie@12.0.1':
+    resolution: {integrity: sha512-TpykARUIgTBvgbsgtYe5CrM/7XBGms2/22JD3N6dzct6bG1vcOC6pH1JWIos1O5zvQnyDSJ2pnaFk+DToHkAng==}
 
   '@hapi/cryptiles@6.0.3':
     resolution: {integrity: sha512-r6VKalpbMHz4ci3gFjFysBmhwCg70RpYZy6OkjEpdXzAYnYFX5XsW7n4YMJvuIYpnMwLxGUjK/cBhA7X3JDvXw==}
@@ -414,11 +442,20 @@ packages:
   '@hapi/heavy@8.0.1':
     resolution: {integrity: sha512-gBD/NANosNCOp6RsYTsjo2vhr5eYA3BEuogk6cxY0QdhllkkTaJFYtTXv46xd6qhBVMbMMqcSdtqey+UQU3//w==}
 
+  '@hapi/hoek@10.0.1':
+    resolution: {integrity: sha512-CvlW7jmOhWzuqOqiJQ3rQVLMcREh0eel4IBnxDx2FAcK8g7qoJRQK4L1CPBASoCY6y8e6zuCy3f2g+HWdkzcMw==}
+
   '@hapi/hoek@11.0.8':
     resolution: {integrity: sha512-DVGVxcmIa9wtnuFU7MwD+Z5tFvG0R7PWzgsq5D3N6GZmHZBY06QxNJfwlBZHKiKYDUbeSi4ixAc9kTS5D8ODwA==}
 
+  '@hapi/hoek@9.3.0':
+    resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
+
   '@hapi/iron@7.0.1':
     resolution: {integrity: sha512-tEZnrOujKpS6jLKliyWBl3A9PaE+ppuL/+gkbyPPDb/l2KSKQyH4lhMkVb+sBhwN+qaxxlig01JRqB8dk/mPxQ==}
+
+  '@hapi/jwt@3.2.5':
+    resolution: {integrity: sha512-/SjwK8CVxfXL2Cxgg6V4CcvtqTIpv1f3UEXrbIn1qJq7jMJLK2U5O07a+nanYsOljXlq9P8G5MEXQ18W6P0UMg==}
 
   '@hapi/mimos@7.0.1':
     resolution: {integrity: sha512-b79V+BrG0gJ9zcRx1VGcCI6r6GEzzZUgiGEJVoq5gwzuB2Ig9Cax8dUuBauQCFKvl2YWSWyOc8mZ8HDaJOtkew==}
@@ -456,6 +493,9 @@ packages:
     resolution: {integrity: sha512-MgNjRwy9Ti92yVAixLmDc8dd1bJIKwO9qlWCfFQRwRmUEDPQHYn4G6hwPFvFGUTzAa0FsS+inMjLin7GnyBRhA==}
     engines: {node: '>=14.0.0'}
 
+  '@hapi/topo@5.1.0':
+    resolution: {integrity: sha512-foQZKJig7Ob0BMAYBfcJk8d77QtOe7Wo4ox7ff1lQYoNNAb6jwcY1ncdoy2e9wQZzvNy7ODZCYJkK8kzmcAnAg==}
+
   '@hapi/topo@6.0.2':
     resolution: {integrity: sha512-KR3rD5inZbGMrHmgPxsJ9dbi6zEK+C3ZwUwTa+eMwWLz7oijWUTWD2pMSNNYJAU6Qq+65NkxXjqHr/7LM2Xkqg==}
 
@@ -468,8 +508,20 @@ packages:
   '@hapi/wreck@18.1.3':
     resolution: {integrity: sha512-PZ1FQpk5DWbEFFYiHu/kCkWeSHwUhAxDSUdv6Zsp1qi2coUP22cnYQlp647KCSsCc4uFB4LOTsHo9f5k7vgtHg==}
 
+  '@sideway/address@4.1.5':
+    resolution: {integrity: sha512-IqO/DUQHUkPeixNQ8n0JA6102hT9CmaljNTPmQ1u8MEhBo/R4Q8eKLN/vGZxuebwOroDB4cbpjheD4+/sKFK4Q==}
+
+  '@sideway/formula@3.0.1':
+    resolution: {integrity: sha512-/poHZJJVjx3L+zVD6g9KgHfYnb443oi7wLu/XKojDviHy6HOEOA6z1Trk5aR1dGcmPenJEgb2sK2I80LeS3MIg==}
+
+  '@sideway/pinpoint@2.0.0':
+    resolution: {integrity: sha512-RNiOoTPkptFtSVzQevY/yWtZwf/RxyVnPy/OcA9HBM3MlGDnBEYL5B41H0MTn0Uec8Hi+2qUtTfG2WWZBmMejQ==}
+
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@types/hapi__cookie@12.0.5':
+    resolution: {integrity: sha512-rZNcJRDuutoSLHVHNSoIACabeGZEhjYFKqdW9vmucpUgE50YfPbtGPREzXEKOf2/1RR6d+jrSkNRwxUEaUIfsQ==}
 
   '@types/node@24.19.5':
     resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
@@ -600,6 +652,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  ecdsa-sig-formatter@1.0.11:
+    resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
+
   esbuild@0.28.2:
     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
     engines: {node: '>=18'}
@@ -610,6 +665,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
+  joi@17.13.9:
+    resolution: {integrity: sha512-llFCT2rVtfwgBCaIqxtjim+iHqrgss4ONiGSYiiGH9jnjWq90ppSRffqmqKvwpa8W+YfILyQV6XyGcegXX2T4g==}
+
   joi@18.3.2:
     resolution: {integrity: sha512-iUivApKYw5GpZmq2Sy6El99j7noo8QSUFZlyQtr3HCkosC/b5wKF6/Y3teiHIlaM8WI38sAT3P+51rB0lhAhJA==}
     engines: {node: '>= 20'}
@@ -617,6 +675,9 @@ packages:
   mime-db@1.54.0:
     resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
     engines: {node: '>= 0.6'}
+
+  safe-buffer@5.2.1:
+    resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
 
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
@@ -728,6 +789,20 @@ snapshots:
     dependencies:
       '@hapi/hoek': 11.0.8
 
+  '@hapi/basic@7.0.2':
+    dependencies:
+      '@hapi/boom': 10.0.1
+      '@hapi/hoek': 11.0.8
+
+  '@hapi/bell@13.2.1':
+    dependencies:
+      '@hapi/boom': 10.0.1
+      '@hapi/bounce': 3.0.2
+      '@hapi/cryptiles': 6.0.3
+      '@hapi/hoek': 11.0.8
+      '@hapi/wreck': 18.1.3
+      joi: 17.13.9
+
   '@hapi/boom@10.0.1':
     dependencies:
       '@hapi/hoek': 11.0.8
@@ -749,6 +824,11 @@ snapshots:
       '@hapi/boom': 10.0.1
       '@hapi/hoek': 11.0.8
 
+  '@hapi/catbox-object@3.0.1':
+    dependencies:
+      '@hapi/boom': 10.0.1
+      '@hapi/hoek': 11.0.8
+
   '@hapi/catbox@12.1.1':
     dependencies:
       '@hapi/boom': 10.0.1
@@ -759,6 +839,13 @@ snapshots:
   '@hapi/content@6.0.4':
     dependencies:
       '@hapi/boom': 10.0.1
+
+  '@hapi/cookie@12.0.1':
+    dependencies:
+      '@hapi/boom': 10.0.1
+      '@hapi/bounce': 3.0.2
+      '@hapi/hoek': 11.0.8
+      '@hapi/validate': 2.0.1
 
   '@hapi/cryptiles@6.0.3':
     dependencies:
@@ -795,7 +882,11 @@ snapshots:
       '@hapi/hoek': 11.0.8
       '@hapi/validate': 2.0.1
 
+  '@hapi/hoek@10.0.1': {}
+
   '@hapi/hoek@11.0.8': {}
+
+  '@hapi/hoek@9.3.0': {}
 
   '@hapi/iron@7.0.1':
     dependencies:
@@ -804,6 +895,19 @@ snapshots:
       '@hapi/bourne': 3.0.0
       '@hapi/cryptiles': 6.0.3
       '@hapi/hoek': 11.0.8
+
+  '@hapi/jwt@3.2.5':
+    dependencies:
+      '@hapi/b64': 6.0.2
+      '@hapi/boom': 10.0.1
+      '@hapi/bounce': 3.0.2
+      '@hapi/bourne': 3.0.0
+      '@hapi/catbox-object': 3.0.1
+      '@hapi/cryptiles': 6.0.3
+      '@hapi/hoek': 10.0.1
+      '@hapi/wreck': 18.1.3
+      ecdsa-sig-formatter: 1.0.11
+      joi: 18.3.2
 
   '@hapi/mimos@7.0.1':
     dependencies:
@@ -865,6 +969,10 @@ snapshots:
 
   '@hapi/tlds@1.1.7': {}
 
+  '@hapi/topo@5.1.0':
+    dependencies:
+      '@hapi/hoek': 9.3.0
+
   '@hapi/topo@6.0.2':
     dependencies:
       '@hapi/hoek': 11.0.8
@@ -884,7 +992,21 @@ snapshots:
       '@hapi/bourne': 3.0.0
       '@hapi/hoek': 11.0.8
 
+  '@sideway/address@4.1.5':
+    dependencies:
+      '@hapi/hoek': 9.3.0
+
+  '@sideway/formula@3.0.1': {}
+
+  '@sideway/pinpoint@2.0.0': {}
+
   '@standard-schema/spec@1.1.0': {}
+
+  '@types/hapi__cookie@12.0.5':
+    dependencies:
+      '@hapi/hapi': 21.4.14
+      '@types/node': 24.19.5
+      joi: 17.13.9
 
   '@types/node@24.19.5':
     dependencies:
@@ -953,6 +1075,10 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
+  ecdsa-sig-formatter@1.0.11:
+    dependencies:
+      safe-buffer: 5.2.1
+
   esbuild@0.28.2:
     optionalDependencies:
       '@esbuild/aix-ppc64': 0.28.2
@@ -985,6 +1111,14 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
+  joi@17.13.9:
+    dependencies:
+      '@hapi/hoek': 9.3.0
+      '@hapi/topo': 5.1.0
+      '@sideway/address': 4.1.5
+      '@sideway/formula': 3.0.1
+      '@sideway/pinpoint': 2.0.0
+
   joi@18.3.2:
     dependencies:
       '@hapi/address': 5.1.1
@@ -996,6 +1130,8 @@ snapshots:
       '@standard-schema/spec': 1.1.0
 
   mime-db@1.54.0: {}
+
+  safe-buffer@5.2.1: {}
 
   tsx@4.23.16:
     dependencies:

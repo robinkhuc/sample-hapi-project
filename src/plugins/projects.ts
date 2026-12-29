@@ -1,4 +1,5 @@
 import type { Plugin, Server } from '@hapi/hapi';
+import { currentUser } from '../lib/current-user.js';
 import { loadProject } from '../lib/pre.js';
 import type { MemoryStore, Project, ProjectInput } from '../services/memory-store.js';
 import {
@@ -33,7 +34,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
     },
     handler: (request) => {
       const { search, limit } = request.query;
-      return store.listProjects(search).slice(0, limit);
+      return store.listProjects(currentUser(request).id, search).slice(0, limit);
     },
   });
 
@@ -49,7 +50,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
       response: { status: { 201: projectResponse } },
     },
     handler: (request, h) => {
-      const project = store.createProject(request.payload);
+      const project = store.createProject(currentUser(request).id, request.payload);
       return (
         h
           .response(project)
@@ -111,7 +112,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
 export const projectsPlugin: Plugin<undefined> = {
   name: 'projects',
   version: '1.0.0',
-  dependencies: ['app-store'],
+  dependencies: ['app-store', 'auth'],
   register(server) {
     registerProjectRoutes(server, server.store);
   },
