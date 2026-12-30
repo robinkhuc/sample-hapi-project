@@ -24,7 +24,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
     method: 'GET',
     path: '/projects/{projectId}/tasks',
     options: {
-      tags: ['tasks'],
+      tags: ['api', 'tasks'],
       description: 'List tasks of a project',
       validate: { params: taskListParams, query: listTasksQuery },
       response: { schema: taskListResponse },
@@ -41,7 +41,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
     method: 'POST',
     path: '/projects/{projectId}/tasks',
     options: {
-      tags: ['tasks'],
+      tags: ['api', 'tasks'],
       description: 'Create a task in a project',
       validate: { params: taskListParams, payload: createTaskPayload },
       response: { status: { 201: taskResponse } },
@@ -60,7 +60,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
     method: 'GET',
     path: '/projects/{projectId}/tasks/{taskId}',
     options: {
-      tags: ['tasks'],
+      tags: ['api', 'tasks'],
       description: 'Get one task',
       validate: { params: taskParams },
       response: { schema: taskResponse },
@@ -74,7 +74,7 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
     method: 'PATCH',
     path: '/projects/{projectId}/tasks/{taskId}',
     options: {
-      tags: ['tasks'],
+      tags: ['api', 'tasks'],
       description: 'Update a task partially',
       validate: { params: taskParams, payload: updateTaskPayload },
       response: { schema: taskResponse },
@@ -90,12 +90,13 @@ function registerTaskRoutes(server: Server, store: MemoryStore): void {
     method: 'DELETE',
     path: '/projects/{projectId}/tasks/{taskId}',
     options: {
-      tags: ['tasks'],
+      tags: ['api', 'tasks'],
       description: 'Delete a task',
       validate: { params: taskParams },
       pre: [loadProject('projectId'), loadTask()],
     },
-    handler: (request, h) => {
+    handler: async (request, h) => {
+      await server.attachments.removeWhere({ taskId: request.params.taskId });
       store.deleteTask(request.params.projectId, request.params.taskId);
       return h.response().code(204);
     },

@@ -121,7 +121,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Docs:** Lifecycle, Server extensions, Boom.
 
 ### Phase 6: Authentication and authorization
-**Status:** Implemented (type check and build pass; in-process auth checks pass; the real Google round trip is not yet tried; reviewer not run)
+**Status:** Done (merged into `main`)
 
 - **Learn:** schemes vs strategies (`server.auth.scheme`, `server.auth.strategy`, `server.auth.default`); `@hapi/basic`; `@hapi/jwt` (issue and verify tokens, expiry, refresh idea); `@hapi/cookie` sessions; route-level `auth` options (`mode`, `strategy`, `scope`); `request.auth.credentials`; scopes for role-based authorization; password hashing with Node's built-in `scrypt`.
 - **Build:** `/auth/register`, `/auth/login`, `/auth/me`; JWT as the default strategy; basic auth on an admin-only route (admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD`); `scope: ['admin']` example; ownership check (a user sees only their own projects).
@@ -131,7 +131,7 @@ Each phase lists: **Learn** (hapi concepts), **Build** (what lands in the repo),
 - **Check (OAuth):** `/auth/oauth/{provider}` redirects to the provider, the callback creates or finds the user and sets a session; credentials never appear in logs.
 
 ### Phase 7: Logging, CORS, static files and API docs
-**Status:** Draft
+**Status:** Implemented (type check and build pass; in-process checks of logs, CORS, uploads, static files and docs pass; not tried on a live server; reviewer not run)
 
 - **Learn:** `hapi-pino` for structured logs (redact secrets, request id); route `cors` option; `@hapi/inert` (static files, file download); `@hapi/vision` (templates, optional); `hapi-swagger` for OpenAPI docs from Joi schemas; payload options (`maxBytes`, `multipart`, file upload with `output: 'stream'`).
 - **Build:** logging plugin; CORS configuration from env; `/docs` Swagger UI; one file-upload endpoint (task attachment, stored on local disk for now).

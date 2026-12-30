@@ -19,7 +19,7 @@ export const authRoutesPlugin: Plugin<undefined> = {
       path: '/auth/register',
       options: {
         auth: false,
-        tags: ['auth'],
+        tags: ['api', 'auth'],
         description: 'Create an account',
         validate: { payload: registerPayload },
         response: { status: { 201: userResponse } },
@@ -37,7 +37,7 @@ export const authRoutesPlugin: Plugin<undefined> = {
       path: '/auth/login',
       options: {
         auth: false,
-        tags: ['auth'],
+        tags: ['api', 'auth'],
         description: 'Get an access token',
         validate: { payload: loginPayload },
         response: { schema: tokenResponse },
@@ -56,7 +56,7 @@ export const authRoutesPlugin: Plugin<undefined> = {
       options: {
         // Either a bearer token or a session cookie is accepted.
         auth: { strategies: ['jwt', 'session'] },
-        tags: ['auth'],
+        tags: ['api', 'auth'],
         description: 'The signed-in user',
         response: { schema: userResponse },
       },
@@ -72,7 +72,7 @@ export const authRoutesPlugin: Plugin<undefined> = {
       path: '/auth/session',
       options: {
         auth: false,
-        tags: ['auth'],
+        tags: ['api', 'auth'],
         description: 'Sign in with a session cookie',
         validate: { payload: loginPayload },
       },
@@ -88,7 +88,7 @@ export const authRoutesPlugin: Plugin<undefined> = {
     server.route({
       method: 'DELETE',
       path: '/auth/session',
-      options: { auth: 'session', tags: ['auth'], description: 'Sign out' },
+      options: { auth: 'session', tags: ['api', 'auth'], description: 'Sign out' },
       handler: async (request, h) => {
         // For the cookie scheme, `artifacts` is the content of the cookie.
         const { sessionId } = request.auth.artifacts as { sessionId: string };
@@ -104,7 +104,7 @@ export const authRoutesPlugin: Plugin<undefined> = {
       path: '/auth/token',
       options: {
         auth: 'session',
-        tags: ['auth'],
+        tags: ['api', 'auth'],
         description: 'Exchange a session for an access token',
         response: { schema: tokenResponse },
       },

@@ -26,7 +26,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
     method: 'GET',
     path: '/projects',
     options: {
-      tags: ['projects'],
+      tags: ['api', 'projects'],
       description: 'List projects',
       notes: 'Optional `search` filters by name (case-insensitive); `limit` defaults to 50.',
       validate: { query: listProjectsQuery },
@@ -43,7 +43,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
     method: 'POST',
     path: '/projects',
     options: {
-      tags: ['projects'],
+      tags: ['api', 'projects'],
       description: 'Create a project',
       validate: { payload: projectPayload },
       // `status` picks a response schema per HTTP status code.
@@ -66,7 +66,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
     method: 'GET',
     path: '/projects/{id}',
     options: {
-      tags: ['projects'],
+      tags: ['api', 'projects'],
       description: 'Get one project',
       validate: { params: projectParams },
       response: { schema: projectResponse },
@@ -79,7 +79,7 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
     method: 'PUT',
     path: '/projects/{id}',
     options: {
-      tags: ['projects'],
+      tags: ['api', 'projects'],
       description: 'Replace a project',
       validate: { params: projectParams, payload: projectPayload },
       response: { schema: projectResponse },
@@ -93,12 +93,13 @@ function registerProjectRoutes(server: Server, store: MemoryStore): void {
     method: 'DELETE',
     path: '/projects/{id}',
     options: {
-      tags: ['projects'],
+      tags: ['api', 'projects'],
       description: 'Delete a project and its tasks',
       validate: { params: projectParams },
       pre: [loadProject('id')],
     },
-    handler: (request, h) => {
+    handler: async (request, h) => {
+      await server.attachments.removeWhere({ projectId: request.params.id });
       store.deleteProject(request.params.id);
       return h.response().code(204);
     },

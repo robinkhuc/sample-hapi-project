@@ -14,8 +14,9 @@ export const adminPlugin: Plugin<undefined> = {
       path: '/admin/users',
       options: {
         auth: { strategy: 'simple', access: { scope: ['admin'] } },
-        tags: ['admin'],
+        tags: ['api', 'admin'],
         description: 'List all users',
+        plugins: { 'hapi-swagger': { security: [{ basic: [] }] } },
         response: { schema: userListResponse },
       },
       handler: () => server.users.list().map(toPublicUser),
