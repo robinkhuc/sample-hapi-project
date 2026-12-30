@@ -43,7 +43,7 @@ export const oauthPlugin: Plugin<undefined> = {
     server.route({
       method: 'GET',
       path: '/auth/oauth/google',
-      options: { auth: false, tags: ['auth'], description: 'Start Google sign-in' },
+      options: { auth: false, tags: ['api', 'auth'], description: 'Start Google sign-in' },
       handler: (_request, h) => h.redirect(GOOGLE_CALLBACK_PATH),
     });
 
@@ -53,7 +53,7 @@ export const oauthPlugin: Plugin<undefined> = {
       path: GOOGLE_CALLBACK_PATH,
       options: {
         auth: { strategy: 'google', mode: 'try' },
-        tags: ['auth'],
+        tags: ['api', 'auth'],
         description: 'Google sign-in callback',
       },
       handler: async (request, h) => {

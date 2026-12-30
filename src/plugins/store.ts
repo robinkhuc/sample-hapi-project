@@ -1,4 +1,5 @@
 import type { Plugin } from '@hapi/hapi';
+import { createAttachmentStore, type AttachmentStore } from '../services/attachment-store.js';
 import { createMemoryStore, type MemoryStore } from '../services/memory-store.js';
 import { createUserStore, type UserStore } from '../services/user-store.js';
 
@@ -7,11 +8,13 @@ declare module '@hapi/hapi' {
   interface Server {
     store: MemoryStore;
     users: UserStore;
+    attachments: AttachmentStore;
   }
 }
 
 /**
- * Provides the data stores to other plugins as `server.store` and `server.users`.
+ * Provides the data stores to other plugins as `server.store`, `server.users`
+ * and `server.attachments`.
  *
  * `server.decorate('server', name, value)` adds a property to the server object
  * (plugins see the same one). Plugins that need it list this plugin's name in
@@ -24,5 +27,6 @@ export const storePlugin: Plugin<undefined> = {
     // One store per server instance keeps tests isolated from each other.
     server.decorate('server', 'store', createMemoryStore());
     server.decorate('server', 'users', createUserStore());
+    server.decorate('server', 'attachments', createAttachmentStore(server.app.config.uploads.dir));
   },
 };

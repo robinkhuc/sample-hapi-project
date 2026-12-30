@@ -19,15 +19,16 @@ The roadmap is in `docs/2026-12-21-hapi-learning-roadmap.md`. Work one phase at 
 | Tests / coverage | Not set up yet (Vitest arrives in Phase 12) |
 
 Environment variables: `NODE_ENV` (default `development`), `PORT` (default 3000), `HOST` (default `localhost`).
-Auth variables (`JWT_*`, `COOKIE_PASSWORD`, `ADMIN_*`, `GOOGLE_*`) are listed in `.env.example`.
+Auth variables (`JWT_*`, `COOKIE_PASSWORD`, `ADMIN_*`, `GOOGLE_*`) are listed in `.env.example`, as are `LOG_LEVEL`, `CORS_ORIGINS` and `UPLOAD_*`.
 They are loaded from `.env` at startup (`src/config/`); see `.env.example`.
 
 ## Code layout
 - `src/server.ts`: `createServer(config)` registers plugins; `start()` listens.
-- `src/plugins/`: one hapi plugin per feature (`request-id`, `errors`, `health`, `app-store`, `auth`, `auth-routes`, `oauth`, `admin`, `projects`, `tasks`, `examples`).
+- `src/plugins/`: one hapi plugin per feature (`request-id`, `errors`, `health`, `app-store`, `auth`, `auth-routes`, `oauth`, `admin`, `projects`, `tasks`, `examples`, `logging`, `files`, `docs`).
 - `src/lib/`: domain errors and shared `pre` methods. Throw domain or Boom errors; do not hand-build error bodies.
 - `src/config/`: typed settings from environment variables (validated with Joi).
 - Auth: every route needs a JWT by default; public routes set `auth: false`. Routes on a project must run `loadProject` (ownership).
+- API routes carry the `api` tag so they appear in `/docs`. Never log credentials; see `src/plugins/logging.ts`.
 - `src/validation/`: Joi schemas and the validation `failAction`.
 - `src/services/`: data and business logic. Business routes live under the `/api` prefix; `/health` does not.
 

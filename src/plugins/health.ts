@@ -10,7 +10,7 @@ export const healthPlugin: Plugin<undefined> = {
       path: '/health',
       options: {
         auth: false,
-        tags: ['system'],
+        tags: ['api', 'system'],
         description: 'Liveness check',
       },
       handler: () => ({ status: 'ok' }),
